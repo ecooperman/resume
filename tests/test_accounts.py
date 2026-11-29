@@ -401,3 +401,16 @@ def test_no_code_in_the_app_bypasses_the_owner_filter_except_where_it_says_so():
 def test_every_table_of_a_persons_data_has_an_owner_and_the_filter_covers_it():
     for model in (models.Person, models.AccessCode):
         assert issubclass(model, owned.OwnedMixin) and not model.__table__.c.owner_id.nullable
+
+
+def test_the_users_page_sends_adding_and_removing_to_the_dashboard(person, monkeypatch):
+    from app import admin
+
+    owner = person(ADMIN)
+    monkeypatch.setattr(admin.oidc_login, "dashboard_url", lambda: "https://dashboard.example.org/")
+    html = owner.get("/users.html").text
+    assert 'href="https://dashboard.example.org/users.html"' in html  # the one place people are added, removed and restored
+    assert 'id="add-user"' not in html
+    monkeypatch.setattr(admin.oidc_login, "dashboard_url", lambda: None)  # local dev, no front door: no link, page still opens
+    plain = owner.get("/users.html")
+    assert plain.status_code == 200 and "dashboard.example.org" not in plain.text

@@ -79,7 +79,11 @@ def _page(name: str, admin_only: bool = False):
     def route(request: Request, account: Account = Depends(accounts_gate.current_account)):
         if admin_only and not account.is_admin:
             return RedirectResponse("/", status_code=302)  # not for them: back to the front page (Start here)
-        return templates.TemplateResponse(request, name, {"shared_assets_base": config.SHARED_ASSETS_BASE, "asset_v": asset_v})
+        context = {"shared_assets_base": config.SHARED_ASSETS_BASE, "asset_v": asset_v}
+        if name == "users.html":
+            home = oidc_login.dashboard_url()  # None when no front door is configured (local dev): the page then just names the dashboard
+            context["dashboard_users_url"] = home + "users.html" if home else None
+        return templates.TemplateResponse(request, name, context)
 
     return route
 

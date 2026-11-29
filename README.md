@@ -25,7 +25,7 @@ migrations/                <- Alembic, same pattern as the other apps here
 ## Accounts (several people, each with a private resume)
 
 The admin app (`app/admin.py`) has accounts, like plans, time and finances: default-deny (signing in is not enough; an administrator
-lets people in on the Users page or the dashboard's People page), every resume and access code is owned by one account and filtered to it below the routes
+lets people in on the dashboard's Users page; this app's own Users page links to it and keeps the system-key tick and data deletion), every resume and access code is owned by one account and filtered to it below the routes
 (`shared_python.owned`), and `shared_python.accounts_gate` wraps the whole app. Administrators are `ADMIN_EMAILS`.
 
 - **Jobs** (`app/jobs.py`, the Jobs page, table `jobs`): what a person is considering, private to them (owned; another person's job id is a 404). Added by

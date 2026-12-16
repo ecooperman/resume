@@ -13,3 +13,7 @@ access.db.bak
 # truth, these are build output and get regenerated on every deploy.
 site/public/
 site/private/
+
+# SQLite write-ahead log and shared-memory files, next to the database while the app runs
+*.db-wal
+*.db-shm
